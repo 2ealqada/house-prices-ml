@@ -4,6 +4,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import  OneHotEncoder
 from sklearn.impute import SimpleImputer
@@ -35,8 +39,9 @@ print(test.info())
 
 
 def top_missing(df,n):
-    missing =df.isnull().sum().sort_values(ascinding=False)
-    return missing(missing>0).head(n)
+   missing = df.isnull().sum().sort_values(ascending=False)
+   return missing[missing > 0].head(n)
+
 print("\n== Fehlende Werte (train) Top 20 ==")
 print(top_missing(train,20))
 print("\n== Fehlende Werte (test) Top 20 ==")
@@ -44,10 +49,11 @@ print(top_missing(test,20))
 
 
 #Datenvisualisierung
-sns.pairplot(train["SalePrice"],kde= True)
+sns.histplot(train["SalePrice"], kde=True)
 plt.title("SalePrice – Verteilung")
 plt.tight_layout()
 plt.show()
+
 
 # Top-Korrelationen mit SalePrice (nur numerisch)
 num_corr = train.corr(numeric_only= True)["SalePrice"].sort_values(ascending = False)
